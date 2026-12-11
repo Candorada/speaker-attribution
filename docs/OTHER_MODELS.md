@@ -2,6 +2,12 @@
 
 The archive covers three PDNC-trained desktop rankers, two native phone releases, the author-specific desktop candidates, and the development trials leading to Phone v3. A “parameter” below means a tensor element for a neural network. For trees we count numeric leaves, split thresholds, priors, biases and calibration values separately from topology and strings. Disk figures use bytes unless a unit is given. Where a model runs in a separate service, its weights, service and client have different memory costs.
 
+## Phone v4 beta
+
+Phone v4 adds a 107,721,219-parameter BERT ranker after the v3 detector, bringing its two neural speaker stages to 141,010,458 parameters. Its chapter-level voice pass links wording in the narration to a character and returns a voice hint with supporting evidence. The full Apple inference resources occupy 167.89 MiB. On an M3 Pro the full process peaked at 342.28 MiB RSS. A physical iPhone measurement is pending. [Swift integration](https://github.com/Candorada/speaker-attribution/blob/v1.1.0-beta.1/docs/ios-v4.md) · [Desktop integration](https://github.com/Candorada/speaker-attribution/blob/v1.1.0-beta.1/docs/desktop-v4.md)
+
+Across seven AI-reviewed held-out chapters, Phone v3 matched the exact spans and speaker on 125/138 quotes, Phone v4 on 126/138, and the Qwen 9B comparison on 137/138. The combined speaker and voice score rose from 96/133 for v3 to 110/133 for v4. The prerelease includes Core ML, PyTorch and ONNX downloads, checksums and an interactive HTML example. [Evaluation and limitations](https://github.com/Candorada/speaker-attribution/blob/v1.1.0-beta.1/docs/results-v4.md) · [Download Phone v4 beta](https://github.com/Candorada/speaker-attribution/releases/tag/v1.1.0-beta.1)
+
 ## Desktop inference
 
 Use Python 3.11. The rules require only the standard library. The MiniBERT engines run locally on CPU or CUDA. In the following commands the current directory is `archive/python`. Put chapters and generated reviews under `archive/local/`, which Git ignores.

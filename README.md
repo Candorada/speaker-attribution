@@ -4,6 +4,7 @@ Compare the detectors that preceded or competed with Phone v3. Each reads an Eng
 
 | What you want to run | Start here |
 |---|---|
+| Phone v4 beta, the larger offline speaker and voice detector | [Model comparison](docs/OTHER_MODELS.md#phone-v4-beta) · [Swift integration and preview](https://github.com/Candorada/speaker-attribution/tree/phone-v4) |
 | An explicit-tag baseline with Python and no weights | Run the command below |
 | Desktop MiniBERT v1–v3, compact models, or either 4B adapter | [Desktop setup and commands](docs/OTHER_MODELS.md#desktop-inference) |
 | The two small native phone models | [Swift and C++ integration](docs/OTHER_MODELS.md#phone-v1-and-v2) |

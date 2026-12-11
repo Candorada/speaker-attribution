@@ -2,7 +2,9 @@
 
 **Phone v3 · Context** takes the original bytes of an English chapter and returns the cast and the speaker of each detected quotation. Every line carries exact UTF-8 byte spans, a character ID or an explicit unknown, a confidence score, and the ranked candidates. An optional second pass, **Chapter voices v2**, links gendered wording to characters and suggests revisable voice defaults. Both passes run offline.
 
-Use `main` to integrate the phone release. The other branch documents the desktop MiniBERT rankers, rules, local language-model experiments, and earlier phone models. [Other models](https://github.com/Candorada/speaker-attribution/tree/other-models) · [Release downloads](https://github.com/Candorada/speaker-attribution/releases/tag/v1.0.0)
+Use `main` to integrate stable Phone v3. The model archive documents the desktop MiniBERT rankers, rules, local language-model experiments, and earlier phone models. [Model archive](https://github.com/Candorada/speaker-attribution/tree/other-models) · [Phone v3 downloads](https://github.com/Candorada/speaker-attribution/releases/tag/v1.0.0)
+
+**Phone v4 beta** matched the exact spans and speaker on 126/138 quotes across seven held-out chapters, compared with 125/138 for v3. On 133 quotes with clear voice evidence, it matched both speaker and voice hint on 110, up from 96. Its full inference resources occupy 167.89 MiB. [Phone v4 integration and preview](https://github.com/Candorada/speaker-attribution/tree/phone-v4) · [Evaluation](https://github.com/Candorada/speaker-attribution/blob/v1.1.0-beta.1/docs/results-v4.md) · [Beta downloads](https://github.com/Candorada/speaker-attribution/releases/tag/v1.1.0-beta.1)
 
 ## What goes into your app
 

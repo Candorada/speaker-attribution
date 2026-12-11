@@ -1,0 +1,5 @@
+Phone v4 adapts bert-base-cased-squad2 by deepset, a BERT-base cased checkpoint trained on SQuAD 2.0.
+Upstream checkpoint and attribution: https://huggingface.co/deepset/bert-base-cased-squad2/tree/d378e310c8000d824954c1e76c943a0581b49f0c
+Upstream license: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Modifications by the speaker-attribution project: English literary speaker fine-tuning, candidate and unknown scoring, contextual mention features, and mobile conversion.
+The ONNX and Core ML distributions compress trained weights to eight bits. The PyTorch distribution stores trained model tensors in FP16.

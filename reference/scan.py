@@ -55,7 +55,7 @@ class Detector:
         self.model.load_state_dict(load_file(str(folder / "model.safetensors")))
         self.model.eval().to(device)
 
-    def scan(self, source: bytes, book: str, chapter: int, previous=None):
+    def scan_speakers(self, source: bytes, book: str, chapter: int, previous=None):
         if len(source) > 262_144:
             raise ValueError("The maximum chapter size is 262,144 UTF-8 bytes.")
         if not book or "\x00" in book or len(book.encode()) > 256:
@@ -88,7 +88,10 @@ class Detector:
         updates = logits_for_groups(self.model, rows, self.device)
         result = apply_logits(raw, updates, policy["blend"], policy["cutoff"], policy["keep_above"])
         adjustment = policy["address"]
-        result = address.apply(doc, result, adjustment["strength"], adjustment["cutoff"])
+        return doc, address.apply(doc, result, adjustment["strength"], adjustment["cutoff"])
+
+    def scan(self, source: bytes, book: str, chapter: int, previous=None):
+        doc, result = self.scan_speakers(source, book, chapter, previous)
         voice_history = previous["voice_state"] if previous is not None else None
         return apply_voice(doc, result, voice_history, chapter_review=True)
 

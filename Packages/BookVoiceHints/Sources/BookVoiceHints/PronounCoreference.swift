@@ -46,11 +46,11 @@ public struct PronounCoreference {
     private static let reflexives = words("herself himself themself")
     private static let ends = words(". ? !")
     private static let clauses = words(", ; : — – but while when because who which")
-    private static let prep = words("to by for with from of at about beside near against toward towards behind above under")
+    static let prep = words("to by for with from of at about beside near against toward towards behind above under")
     private static let subordinate = words("where who which why when because whose whom that before after although until while since if whether as")
     private static let relations = words("mother father parent daughter son child sister brother sibling wife husband spouse partner aunt uncle cousin niece nephew grandmother grandfather friend teacher mentor pupil student employer employee boss assistant ally rival enemy companion commander captain guard prisoner guest host master servant")
     private static let perception = words("saw see sees seen observed observe observes noticed notice notices studied studies watched watch watches admired admires glimpsed glimpses examined examines noticed assessed inspected recognized recognised admired regarded admired scrutinized scrutinised monitored heard hears measured registered identified detected")
-    private static let people = words("man woman child boy girl boys girls children guards guard man men women soldiers soldier companion companions stranger strangers people crowd group person persons someone somebody anyone parents couple twins both everyone friends friend sister brother mother father aunt uncle wife husband daughter son visitor visitors captain officer maid servants servant teacher teachers enemies enemy prisoner prisoners workers team captives villagers others women men folks family")
+    static let people = words("man woman child boy girl boys girls children guards guard man men women soldiers soldier companion companions stranger strangers people crowd group person persons someone somebody anyone parents couple twins both everyone friends friend sister brother mother father aunt uncle wife husband daughter son visitor visitors captain officer maid servants servant teacher teachers enemies enemy prisoner prisoners workers team captives villagers others women men folks family")
     private static let verbs = words("raised lowered nodded smiled sighed blinked shook waved brushed rubbed closed opened lifted crossed folded touched scratched bit pursed steadied straightened pulled tucked stretched clenched threw turned walked ran sat stood paused frowned laughed arrived entered stopped froze hesitated winced blinked bowed shrugged glanced stepped murmured whispered said answered replied asked")
     private static let active = verbs.union(words("is was had has will would can did does became began went made took wrote met joined won moved worked played returned grew found"))
     private static let body = words("head eyes eye arms arm hand hands face chin shoulders shoulder fists fist lips lip cheek cheeks neck brow brows eyebrow eyebrows hair jaw knees knee throat mouth tongue chest feet foot teeth fingers finger gaze breath nose")
@@ -60,7 +60,7 @@ public struct PronounCoreference {
     private static let modifiers = words("currently already still just quietly briefly slowly gently slightly suddenly constantly often always recently finally carefully sometimes again")
     private static let interactionAuxiliaries = modifiers.union(words("had has have is was been began to"))
     private static let titles = words("mr mrs ms miss dr prof sir lady lord")
-    private static let forms: [String:String] = {
+    static let forms: [String:String] = {
         var m: [String:String] = [:]
         for (f,s) in [("female","she her hers herself"),("male","he him his himself"),("they","they them their theirs themself themselves")] {
             for w in words(s) { m[w] = f }
@@ -72,15 +72,15 @@ public struct PronounCoreference {
     private static let delimiters = [
         #"“[^”]*”"#, #""[^"]*""#, #"(?<!\w)‘[^’]*’(?!\w)"#, #"(?<!\w)'[^'\n]+'(?!\w)"#
     ].map { try! NSRegularExpression(pattern:$0) }
-    private struct Token {
+    struct Token {
         let word: String, raw: String
         let start: Int, end: Int, sentence: Int, paragraph: Int
         let masked: Bool
     }
-    private struct Mention {
+    struct Mention {
         let a: Int, b: Int, id: String
     }
-    private struct Passage {
+    struct Passage {
         let tokens: [Token], mentions: [Mention]
         let castStarts: Set<Int>
         var words: [String]
@@ -155,7 +155,11 @@ public struct PronounCoreference {
         }
         return Passage(tokens:tokens,mentions:mentions,castStarts:castStarts,words:w)
     }
-    private static func precedingEnd(_ p:Passage,_ i:Int) -> Int {
+    static func chapterPassage(_ text: String, _ cast: [[String:Any]], _ quotes: [[String:Any]]) -> Passage {
+        passage(text, castForms(cast), quotes, inside: false)
+    }
+
+    static func precedingEnd(_ p:Passage,_ i:Int) -> Int {
         var lo=0, hi=p.mentions.count
         while lo<hi {let mid=(lo+hi)/2;if p.mentions[mid].b<=i {lo=mid+1} else {hi=mid}}
         return lo

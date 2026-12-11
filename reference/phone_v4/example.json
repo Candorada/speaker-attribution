@@ -1,0 +1,14 @@
+[
+  {
+    "quote": "Leave the sails alone!",
+    "context_before": "The engineer turned to Mira.",
+    "context_after": "Jory shouted from the pier.",
+    "candidates": ["Mira", "Jory"]
+  },
+  {
+    "quote": "I can see the lighthouse.",
+    "context_before": "Mira and Jory looked at the shore. Mira shaded her eyes.",
+    "context_after": "Jory shook his head.",
+    "candidates": ["Mira", "Jory"]
+  }
+]

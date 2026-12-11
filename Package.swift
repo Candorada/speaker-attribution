@@ -7,7 +7,9 @@ let package = Package(
     products: [
         .library(name: "SpeakerAttribution", targets: ["SpeakerAttribution"]),
         .library(name: "BookVoiceHints", targets: ["BookVoiceHints"]),
-        .executable(name: "chapter-scan", targets: ["ChapterScan"])
+        .executable(name: "chapter-scan", targets: ["ChapterScan"]),
+        .library(name: "PhoneV4", targets: ["PhoneV4"]),
+        .executable(name: "chapter-scan-v4", targets: ["ChapterScanV4"])
     ],
     targets: [
         .target(
@@ -35,6 +37,16 @@ let package = Package(
             name: "ChapterScan",
             dependencies: ["SpeakerAttribution", "BookVoiceHints"],
             path: "examples/ChapterScan"
+        ),
+        .target(
+            name: "PhoneV4",
+            dependencies: ["SpeakerAttribution", "BookVoiceHints"],
+            path: "Packages/PhoneV4/Sources/PhoneV4"
+        ),
+        .executableTarget(
+            name: "ChapterScanV4",
+            dependencies: ["PhoneV4"],
+            path: "examples/ChapterScanV4"
         ),
         .testTarget(
             name: "BookVoiceHintsTests",

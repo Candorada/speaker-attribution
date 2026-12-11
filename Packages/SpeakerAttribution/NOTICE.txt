@@ -1,0 +1,4 @@
+Phone v3 adapts deepset/minilm-uncased-squad2 by deepset.
+Original checkpoint and model card: https://huggingface.co/deepset/minilm-uncased-squad2/tree/934656cdda79824eabf503ed56e15c01ddbdbe3f
+Original license: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes: speaker-attribution training, candidate evidence head, dialogue input formatting, and chapter context retrieval.

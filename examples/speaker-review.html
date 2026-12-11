@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Bell Below · Speaker review</title>
+<style>
+:root { color-scheme:light; --ink:#283d34; --forest:#173d33; --forest2:#235242; --muted:#56675d; --rule:#ced2c3; --paper:#f8f6ee; --panel:#fffdf6; --sand:#e7ca83; --sans:'Source Sans 3','Segoe UI',sans-serif; --serif:'STIX Two Text',Georgia,serif }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.48 var(--sans) }
+button { font:inherit; color:inherit; cursor:pointer }
+button:focus-visible, mark:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #34796f; outline-offset:3px }
+.frame { margin:auto; width:min(1140px,calc(100% - 88px)) }
+.skip { position:absolute; top:-100px; left:12px; z-index:4; background:white; padding:6px; color:var(--forest) }
+.skip:focus { top:10px }
+header { background:var(--forest); color:#fff9e9; border-bottom:3px solid #b6a36c }
+.mast { display:flex; align-items:center; gap:13px; min-height:66px }
+.logo { display:flex; gap:2px; width:30px }
+.logo i { width:13px; height:18px; border:1.6px solid #eed294; border-radius:2px 3px 1px 2px; transform:skewY(10deg) }
+.logo i+i { transform:skewY(-10deg) }
+.brand { font:24px/1 var(--serif); letter-spacing:-.03em }
+.release { margin-left:auto; font-size:14px; color:#e7eadb }
+main { display:grid; grid-template-columns:minmax(0,1fr) 312px; gap:clamp(38px,6vw,86px); align-items:start; padding:clamp(30px,5vw,62px) 0 }
+.folio { color:#526a59; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin:0 0 9px }
+h1 { font:normal clamp(48px,5.5vw,76px)/1.07 var(--serif); letter-spacing:-.055em; color:var(--forest); margin:0 }
+.guide { margin:14px 0 24px; color:var(--muted) }
+.stats { display:flex; align-items:center; flex-wrap:wrap; gap:0 14px; color:#516156; border-block:1px solid var(--rule); font-size:13px; padding:10px 0 }
+.stats span+span::before { content:'·'; margin-right:14px; color:#768773 }
+#passage { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:23px; font:clamp(19px,1.55vw,22px)/1.5 var(--serif); color:#2c382e }
+.c0 { --wash:#dbe8d5; --stripe:#66875e }.c1 { --wash:#f4dfb4; --stripe:#aa8545 }.c2 { --wash:#dfddec; --stripe:#82719d }.c3 { --wash:#d5e7e9; --stripe:#4a8289 }.unknown { --wash:#e7e6e1; --stripe:#83887f }
+mark { background:var(--wash); color:inherit; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; box-shadow:inset 0 -2px var(--stripe); cursor:pointer }
+mark:hover, mark.current { outline:1.5px solid var(--stripe); outline-offset:1px }
+aside { display:grid; gap:16px }
+.panel { background:var(--panel); border:1px solid var(--rule); border-radius:8px; overflow:hidden }
+.panel-head { background:var(--forest2); color:#fff8e7; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 18px }
+h2,h3 { margin:0; font:normal 21px/1.2 var(--serif); letter-spacing:-.025em }
+.panel-head nav { display:flex; gap:6px; align-items:center }
+.panel-head nav button { width:26px; height:26px; border:1px solid #88a18b; color:#fff8e7; border-radius:50%; background:transparent; font:19px/1 var(--sans) }
+.panel-head nav button:hover { background:#467760 }
+.index { min-width:35px; text-align:center; font-size:12px; font-variant-numeric:tabular-nums }
+.inside { padding:17px 18px }
+.speaker { display:flex; align-items:center; gap:9px; font:29px/1.18 var(--serif); letter-spacing:-.03em }
+.dot { width:12px; height:12px; border-radius:50%; flex:none; background:var(--wash); border:1.5px solid var(--stripe) }
+.speaker .dot { width:15px; height:15px }
+.meta { margin:5px 0 13px 24px; color:var(--muted); font-size:13px }
+blockquote { padding:0 0 0 11px; border-left:2px solid #c3ad79; margin:0 0 12px; overflow-wrap:anywhere; font:italic 17px/1.35 var(--serif) }
+dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:7px 12px; border-top:1px solid var(--rule); margin:0; padding:12px 0 0; font-size:13px }
+dt,.note { color:var(--muted) } dd { margin:0; text-align:right } .bytes { font-variant-numeric:tabular-nums }
+.cast-head { padding:14px 18px 0 }
+ul { list-style:none; margin:0; padding:0 18px }
+li { display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid #e6e5d9 } li:last-child { border:0 }
+.count { margin-left:auto; color:var(--muted); font-size:12px }
+.note { font-size:12px; margin:6px 18px 14px; line-height:1.45 }
+#tip { position:fixed; z-index:3; padding:6px 10px; max-width:calc(100vw - 20px); font-size:13px; color:white; background:#1d332b; border-radius:4px; pointer-events:none; box-shadow:0 3px 10px #142c2724 }
+@media(max-width:850px) { .frame { width:calc(100% - 42px) } main { gap:28px; grid-template-columns:minmax(0,1fr) 265px } }
+@media(max-width:660px) { .frame { width:calc(100% - 32px) } main { display:block } aside { margin-top:24px } .mast { min-height:56px } .release { font-size:12px } .brand { font-size:21px } h1 { font-size:51px } }
+</style></head>
+<body>
+<a href="#chapter" class="skip">Skip to chapter</a>
+<header><div class="frame mast"><span class="logo" aria-hidden="true"><i></i><i></i></span><span class="brand">Speaker review</span><span class="release">Phone v3 · Context</span></div></header>
+<main class="frame">
+  <section id="chapter" aria-labelledby="heading">
+    <p class="folio">Harbor Watch &nbsp;/&nbsp; Chapter 1</p>
+    <h1 id="heading">The Bell Below</h1>
+    <p class="guide">Select a highlighted passage to inspect its speaker and voice evidence.</p>
+    <div class="stats" id="stats"></div>
+    <div id="passage" aria-label="Original chapter text"></div>
+    <noscript>Enable JavaScript to display the embedded chapter and predictions.</noscript>
+  </section>
+  <aside aria-label="Model predictions">
+    <section class="panel" aria-labelledby="inspector-heading">
+      <div class="panel-head"><h2 id="inspector-heading">Quote details</h2><nav aria-label="Quote navigation"><button id="prev" aria-label="Previous quote">‹</button><span class="index" id="index"></span><button id="next" aria-label="Next quote">›</button></nav></div>
+      <div class="inside" aria-live="polite">
+        <div class="speaker"><span id="speaker-dot" class="dot"></span><span id="speaker"></span></div>
+        <p id="method" class="meta"></p><blockquote id="line"></blockquote>
+        <dl><dt>Speaker score</dt><dd id="confidence"></dd><dt>Voice</dt><dd id="voice"></dd><dt>Voice evidence</dt><dd id="evidence"></dd><dt>UTF-8 bytes</dt><dd id="offsets" class="bytes"></dd></dl>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="cast-title">
+      <div class="cast-head"><h2 id="cast-title">Inferred cast</h2></div>
+      <ul id="cast"></ul><p class="note">“Beyond” is an opening word the detector mistook for a name. The cast shows the model’s original result.</p>
+    </section>
+  </aside>
+</main>
+<div role="tooltip" id="tip" hidden></div>
+<script type="application/json" id="prediction">{"source":"Mira raised her hand to the glass. Beyond the quay, a lamp rose, dipped, and rose again.\n\n“Hold the light steady,” Mira said.\n\nOren tilted his head. “The mirror is steady,” he replied. “It’s the water that’s moving.”\n\nMira counted the dark intervals on her fingers. Two short, one long. The lamp had repeated the pattern three times.\n\n“Then someone is rowing,” Mira whispered.\n\nOren folded his arms. “At this hour?”\n\nA boat slid under the last arch of the bridge. From somewhere below the oarlocks came the soft ring of a bell.\n\n“Count with me,” said Mira.\n","result":{"schema":"speaker-attribution.mobile.v1","book":"harbor-watch","chapter":1,"source_sha256":"7833aa4ca655406b7a96cb7fffacff1db4f7e44588729d588e34e25734587201","span_unit":"utf8-bytes-half-open","state":"SA1|686172626f722d7761746368|1|p|4d697261|5|p|4f72656e|2|p|4265796f6e64|1|","quotes":[{"id":"q-1-93","spans":[[93,115]],"kind":"speech","speaker_id":"ch-e2e10ae253b8e276b1942364","speaker_label":"Mira","status":"assigned","confidence":1,"unknown_probability":0,"confidence_basis":"explicit-tag","candidates":[{"id":null,"name":null,"probability":0},{"id":"ch-e2e10ae253b8e276b1942364","name":"Mira","probability":1},{"id":"ch-f82e796540ca0a8b2fa06b9f","name":"Oren","probability":0},{"id":"ch-a7650e405b7bb6fef2bb3ef7","name":"Beyond","probability":0}],"voice_default":"female","gender_hint":"female","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":12,"end":15,"reason":"named-body-action","form":"female"}},{"id":"q-1-156","spans":[[156,177],[196,229]],"kind":"speech","speaker_id":"ch-f82e796540ca0a8b2fa06b9f","speaker_label":"Oren","status":"assigned","confidence":0.9999999999999976,"unknown_probability":2.1791320777203328e-15,"confidence_basis":"contextual-reader","candidates":[{"id":null,"name":null,"probability":2.1791320777203328e-15},{"id":"ch-f82e796540ca0a8b2fa06b9f","name":"Oren","probability":0.9999999999999976},{"id":"ch-e2e10ae253b8e276b1942364","name":"Mira","probability":2.980784373806451e-16},{"id":"ch-a7650e405b7bb6fef2bb3ef7","name":"Beyond","probability":9.794596947328812e-17}],"voice_default":"male","gender_hint":"male","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":143,"end":146,"reason":"named-body-action","form":"male"}},{"id":"q-1-354","spans":[[354,377]],"kind":"speech","speaker_id":"ch-e2e10ae253b8e276b1942364","speaker_label":"Mira","status":"assigned","confidence":1,"unknown_probability":0,"confidence_basis":"explicit-tag","candidates":[{"id":null,"name":null,"probability":0},{"id":"ch-e2e10ae253b8e276b1942364","name":"Mira","probability":1},{"id":"ch-f82e796540ca0a8b2fa06b9f","name":"Oren","probability":0},{"id":"ch-a7650e405b7bb6fef2bb3ef7","name":"Beyond","probability":0}],"voice_default":"female","gender_hint":"female","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":12,"end":15,"reason":"named-body-action","form":"female"}},{"id":"q-1-423","spans":[[423,436]],"kind":"speech","speaker_id":"ch-f82e796540ca0a8b2fa06b9f","speaker_label":"Oren","status":"assigned","confidence":0.999999999999994,"unknown_probability":3.70234351807944e-15,"confidence_basis":"contextual-reader","candidates":[{"id":null,"name":null,"probability":3.70234351807944e-15},{"id":"ch-e2e10ae253b8e276b1942364","name":"Mira","probability":2.3003471086374977e-15},{"id":"ch-f82e796540ca0a8b2fa06b9f","name":"Oren","probability":0.999999999999994},{"id":"ch-a7650e405b7bb6fef2bb3ef7","name":"Beyond","probability":8.063971640834258e-17}],"voice_default":"male","gender_hint":"male","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":410,"end":413,"reason":"named-body-action","form":"male"}},{"id":"q-1-556","spans":[[556,570]],"kind":"speech","speaker_id":"ch-e2e10ae253b8e276b1942364","speaker_label":"Mira","status":"assigned","confidence":1,"unknown_probability":0,"confidence_basis":"explicit-tag","candidates":[{"id":null,"name":null,"probability":0},{"id":"ch-e2e10ae253b8e276b1942364","name":"Mira","probability":1},{"id":"ch-f82e796540ca0a8b2fa06b9f","name":"Oren","probability":0},{"id":"ch-a7650e405b7bb6fef2bb3ef7","name":"Beyond","probability":0}],"voice_default":"female","gender_hint":"female","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":12,"end":15,"reason":"named-body-action","form":"female"}}],"cast":[{"id":"ch-e2e10ae253b8e276b1942364","name":"Mira","voice_default":"female","aliases":[],"gender_hint":"female","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":12,"end":15,"reason":"named-body-action","form":"female"}},{"id":"ch-a7650e405b7bb6fef2bb3ef7","name":"Beyond","voice_default":"neutral","aliases":[],"gender_hint":null,"voice_basis":"unresolved","voice_provisional":true,"voice_evidence":null},{"id":"ch-f82e796540ca0a8b2fa06b9f","name":"Oren","voice_default":"male","aliases":[],"gender_hint":"male","voice_basis":"text","voice_provisional":false,"voice_evidence":{"chapter":1,"start":410,"end":413,"reason":"named-body-action","form":"male"}}],"proposed_aliases":[],"voice_events":[{"character_id":"ch-e2e10ae253b8e276b1942364","form":"female","start":12,"end":15,"available_at":20,"reason":"named-body-action","score":0.98},{"character_id":"ch-f82e796540ca0a8b2fa06b9f","form":"male","start":143,"end":146,"available_at":151,"reason":"named-body-action","score":0.98},{"character_id":"ch-f82e796540ca0a8b2fa06b9f","form":"male","start":410,"end":413,"available_at":418,"reason":"named-body-action","score":0.98},{"character_id":"ch-f82e796540ca0a8b2fa06b9f","form":"male","start":181,"end":183,"available_at":584,"reason":"learned-literary-coreference","score":0.8969},{"character_id":"ch-e2e10ae253b8e276b1942364","form":"female","start":269,"end":272,"available_at":584,"reason":"learned-literary-coreference","score":0.918689}],"voice_revision":"chapter-voices/v2","voice_state":{"format":"book-voice-state/v1","book":"harbor-watch","chapter":1,"source_sha256":"7833aa4ca655406b7a96cb7fffacff1db4f7e44588729d588e34e25734587201","people":{"ch-f82e796540ca0a8b2fa06b9f":{"counts":{"male":2},"declared":{},"they":false,"latest":{"male":{"chapter":1,"start":410,"end":413,"reason":"named-body-action","form":"male"}}},"ch-e2e10ae253b8e276b1942364":{"counts":{"female":1},"declared":{},"they":false,"latest":{"female":{"chapter":1,"start":12,"end":15,"reason":"named-body-action","form":"female"}}},"ch-a7650e405b7bb6fef2bb3ef7":{"counts":{},"declared":{},"they":false}}}}}</script>
+<script>
+"use strict";
+const {source,result}=JSON.parse(document.getElementById("prediction").textContent);
+const bytes=new TextEncoder().encode(source), decoder=new TextDecoder("utf-8",{fatal:true});
+const slice=(a,b)=>decoder.decode(bytes.slice(a,b));
+const get=id=>document.getElementById(id);
+const quotes=result.quotes, people=new Map(result.cast.map(p=>[p.id,p]));
+const totals=new Map();
+for(const q of quotes) totals.set(q.speaker_id,(totals.get(q.speaker_id)||0)+1);
+const sorted=[...people.values()].sort((a,b)=>(totals.get(b.id)||0)-(totals.get(a.id)||0)||a.name.localeCompare(b.name));
+const color=new Map(sorted.map((p,i)=>[p.id,"c"+(i%4)]));
+const speaker=q=>people.get(q.speaker_id)?.name||"Unknown speaker";
+const tint=id=>color.get(id)||"unknown";
+const title=s=>s[0].toUpperCase()+s.slice(1);
+const tag=document.createElement.bind(document), marks=[];
+const all=quotes.flatMap((q,i)=>q.spans.map(([a,b])=>({a,b,i}))).sort((a,b)=>a.a-b.a);
+const percent=n=>n===1?"100%":n>=.999?">99.9%":new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1}).format(n);
+let cursor=0,current=0;
+const frag=document.createDocumentFragment(), passage=get("passage");
+for(const {a,b,i} of all){
+  if(a<cursor||b<=a||b>bytes.length) throw Error("Invalid source interval");
+  frag.append(slice(cursor,a));
+  const q=quotes[i], m=tag("mark");
+  m.className=tint(q.speaker_id);m.textContent=slice(a,b);m.dataset.index=i;m.tabIndex=0;
+  m.setAttribute("role","button");m.setAttribute("aria-label",speaker(q)+" — "+m.textContent);
+  frag.append(m);marks.push(m);cursor=b;
+}
+frag.append(slice(cursor,bytes.length));passage.append(frag);
+const assigned=quotes.filter(q=>q.speaker_id!=null).length;
+for(const text of [quotes.length+" quote groups",assigned+" assigned",(quotes.length-assigned)+" unknown"]){
+  const s=tag("span");s.textContent=text;get("stats").append(s);
+}
+for(const p of sorted){
+  const li=tag("li"),dot=tag("i"),name=tag("span"),count=tag("span");
+  dot.className="dot "+tint(p.id);dot.setAttribute("aria-hidden","true");name.textContent=p.name;count.className="count";
+  const n=totals.get(p.id)||0;count.textContent=n+" "+(n===1?"quote":"quotes");li.append(dot,name,count);get("cast").append(li);
+}
+function select(i){
+  current=i;const q=quotes[i],e=q.voice_evidence;
+  for(const m of marks){const active=Number(m.dataset.index)===i;m.classList.toggle("current",active);m.setAttribute("aria-pressed",String(active));}
+  get("index").textContent=(i+1)+" / "+quotes.length;
+  get("speaker").textContent=speaker(q);get("speaker-dot").className="dot "+tint(q.speaker_id);
+  const basis={"explicit-tag":"Explicit dialogue tag","contextual-reader":"Contextual reader","context-and-address":"Context and address"};
+  get("method").textContent=title(q.kind)+" · "+(basis[q.confidence_basis]||q.confidence_basis);
+  get("line").textContent=q.spans.map(([a,b])=>"“"+slice(a,b)+"”").join(" … ");
+  get("confidence").textContent=percent(q.confidence);
+  get("voice").textContent=title(q.voice_default)+(q.voice_provisional?" (provisional)":"");
+  get("evidence").textContent=e&&e.chapter===result.chapter?"“"+slice(e.start,e.end)+"” · "+e.reason.replaceAll("-"," "):q.voice_basis;
+  get("offsets").textContent=q.spans.map(([a,b])=>"["+a+", "+b+")").join(" · ");
+}
+const tip=get("tip");let described=null;
+function hideTip(){if(described)described.removeAttribute("aria-describedby");described=null;tip.hidden=true;}
+function showTip(m){
+  hideTip();const q=quotes[Number(m.dataset.index)];tip.textContent=speaker(q)+" · "+q.voice_default+" voice · "+percent(q.confidence);
+  tip.hidden=false;m.setAttribute("aria-describedby","tip");described=m;
+  const r=m.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+"px";
+  tip.style.top=(r.top-tip.offsetHeight-7>=8?r.top-tip.offsetHeight-7:Math.min(innerHeight-tip.offsetHeight-8,r.bottom+7))+"px";
+}
+for(const m of marks){
+  m.onpointerenter=e=>{if(e.pointerType!=="touch")showTip(m);};m.onpointerleave=hideTip;m.onfocus=()=>showTip(m);m.onblur=hideTip;
+  m.onclick=()=>{select(Number(m.dataset.index));showTip(m);};
+  m.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();m.click();}};
+}
+function move(by){
+  if(!quotes.length)return;select((current+by+quotes.length)%quotes.length);
+  const m=marks.find(x=>Number(x.dataset.index)===current);m?.scrollIntoView({block:"nearest"});m?.focus({preventScroll:true});
+}
+get("prev").onclick=()=>move(-1);get("next").onclick=()=>move(1);addEventListener("scroll",hideTip,{passive:true});
+addEventListener("keydown",e=>{if(e.key==="Escape")hideTip();});
+if(quotes.length) select(0);
+</script>
+</body></html>

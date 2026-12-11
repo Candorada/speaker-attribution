@@ -1,0 +1,5 @@
+# Desktop model credits
+
+Desktop v1–v3 and the compact ranker adapt the [MIT-labeled prajjwal1/bert-mini PyTorch conversion](https://huggingface.co/prajjwal1/bert-mini/blob/5e123abc2480f0c4b4cac186d3b3f09299c258fc/README.md) of [Google Research BERT](https://github.com/google-research/bert), distributed under Apache 2.0. The archive adds fine-tuned speaker heads and vocabulary/scene features. The original PDNC fits use [The Project Dialogism Novel Corpus](https://github.com/Priya22/project-dialogism-novel-corpus/tree/e507a27b89a85c1e9710a897ad0b3f5a9ad73dc4) by Vishnubhotla, Hammond and Hirst ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). No corpus text is included.
+
+The two QLoRA adapters are trained modifications for [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554), copyright Qwen contributors, Apache License 2.0. Obtain the original base from Qwen. The author-specific fits used locally authorized prose and earlier AI editorial labels.

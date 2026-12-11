@@ -1,0 +1,113 @@
+{
+  "platform": "Windows x64, Intel Core i7-12700K, RTX 4070 Ti SUPER, Python 3.11",
+  "input_utf8_bytes": 71,
+  "scope": "Single original two-line attribution example. Times include process startup, decoding and local output; OS caches and Ollama service may already be warm. Process tree polled every 25 ms for each worker\u2019s Windows peak working set. Largest worker reported, including interpreter/libraries but excluding external Ollama and GPU memory. Very short native calls can escape sampling. One input does not establish accuracy or maximum RAM.",
+  "results": {
+    "rules": {
+      "seconds": 0.14,
+      "peak_worker_working_set_bytes": 20168704,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "desktop-v1": {
+      "seconds": 5.875,
+      "peak_worker_working_set_bytes": 696774656,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "desktop-v2": {
+      "seconds": 5.86,
+      "peak_worker_working_set_bytes": 697815040,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "desktop-v3": {
+      "seconds": 5.718,
+      "peak_worker_working_set_bytes": 697888768,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "compact": {
+      "seconds": 6.016,
+      "peak_worker_working_set_bytes": 773574656,
+      "speakers": [
+        "Mara"
+      ],
+      "quotes": 1
+    },
+    "compact-explicit": {
+      "seconds": 6.078,
+      "peak_worker_working_set_bytes": 773222400,
+      "speakers": [
+        "Mara",
+        "Mara"
+      ],
+      "quotes": 2
+    },
+    "2b": {
+      "seconds": 1.078,
+      "peak_worker_working_set_bytes": 24866816,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "9b-initial": {
+      "seconds": 5.266,
+      "peak_worker_working_set_bytes": 24805376,
+      "speakers": [],
+      "quotes": 0
+    },
+    "4b-lora-e1": {
+      "seconds": 15.75,
+      "peak_worker_working_set_bytes": 4947279872,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "4b-lora-e2": {
+      "seconds": 16.0,
+      "peak_worker_working_set_bytes": 4948623360,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2
+    },
+    "phone-v1": {
+      "seconds": 0.172,
+      "peak_worker_working_set_bytes": 5140480,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2,
+      "windows_cli_bytes": 3183866
+    },
+    "phone-v2": {
+      "seconds": 0.203,
+      "peak_worker_working_set_bytes": 5152768,
+      "speakers": [
+        "Mara",
+        "Leon"
+      ],
+      "quotes": 2,
+      "windows_cli_bytes": 3229339
+    }
+  }
+}

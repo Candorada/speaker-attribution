@@ -1,0 +1,9 @@
+{
+  "format": "speaker-deployment/v1",
+  "model_id": "4b-lora-e1",
+  "engine": "lora",
+  "label": "Qwen3 4B with adapter epoch 1",
+  "confidence_basis": "Model or evidence score; calibration depends on the reading context.",
+  "adapter": "../artifacts/v4/lora/epoch-1",
+  "assignment_threshold": 0
+}

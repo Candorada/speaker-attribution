@@ -1,0 +1,12 @@
+{
+  "format": "speaker-deployment/v1",
+  "model_id": "9b-initial",
+  "engine": "local-reader",
+  "label": "9b-initial",
+  "confidence_basis": "Model or evidence score; calibration depends on the reading context.",
+  "model": "speaker-qwen35:9b",
+  "reader_code": "../v4/prompts/initial.py",
+  "files": {
+    "../v4/prompts/initial.py": "5f7062cbe03a9c8b19da57d544decfde5cd19cca1325bb6e2251af47286432e8"
+  }
+}

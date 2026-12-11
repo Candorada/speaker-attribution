@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Speaker review</title>
+<style>
+:root{color-scheme:light;--green:#123c33;--ink:#24362d;--quiet:#55645a;--line:#cfd6c9;--cream:#fcfaf2;--wash:#f0f3e9;--gold:#edcc83;--sans:"Atkinson Hyperlegible Next","Segoe UI",sans-serif;--serif:"Baskervville",Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--cream);font:15px/1.5 var(--sans);color:var(--ink)}button,input,textarea,select{font:inherit;color:inherit}button,.open{cursor:pointer}button,input,textarea,select,.open{border:1px solid #acbaad;border-radius:6px;background:#fffef8;padding:6px 10px}button:hover,.open:hover{background:#e5ebe0}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,mark:focus-visible,summary:focus-visible{outline:3px solid #328778;outline-offset:2px}.wrap{width:min(1280px,calc(100% - 72px));margin:auto}.mast{background:var(--green);color:#fffbed;border-bottom:3px solid #c5a96b}.mast .wrap,.mast-actions,.controls,.legend,.browse,.tabs,.act,.page-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mast .wrap{min-height:65px;justify-content:space-between;padding:9px 0}.brand{font:600 23px var(--serif);display:flex;align-items:center;gap:11px}.book-icon{display:inline-flex;gap:2px;width:25px;height:20px;align-items:center}.book-icon:before,.book-icon:after{content:"";width:10px;height:15px;border:1.75px solid var(--gold);border-radius:1px 3px 1px 1px;transform:skewY(10deg)}.book-icon:after{transform:skewY(-10deg)}.mast-actions button{font-size:13px;font-weight:600}.mast-actions #open{color:#fffbe9;background:transparent;border-color:#789688}.mast-actions #export{background:#f4dfac;border-color:transparent;color:var(--green)}
+.empty{margin:12vh auto;max-width:620px;padding:0 20px}.empty h1,.hero h1{font:normal clamp(40px,5vw,68px)/1.07 var(--serif);color:var(--green);letter-spacing:-.045em;margin:8px 0 15px}.empty p,.hint,.quiet{color:var(--quiet)}.empty button,.primary{background:var(--green);color:white;border-color:var(--green)}.empty button:hover,.primary:hover{background:#275648}
+.hero{padding:42px 0 18px}.folio{text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:#506657;font-size:12px}.hero p{margin:5px 0}.hero .hint{font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(22px,4vw,60px);padding:0 0 65px;align-items:start}
+.bar{border-block:1px solid var(--line);padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.controls,.browse,.legend,.page-nav{font-size:13px}.controls label{color:var(--quiet)}.controls select,.browse button,.page-nav button{font-size:13px;padding:4px 7px}.browse button,.page-nav button{min-width:32px}.legend{gap:16px;margin:12px 0;color:var(--quiet)}.sw{display:inline-flex;align-items:center;gap:5px}.sw:before{content:"";width:10px;height:10px;border-radius:3px;background:#f2dfa7;border:1px solid #b89c58}.sw.named:before{background:#d7e9d8;border-color:#8caf8f}.sw.reviewed:before{background:white;border:2px solid #387362}
+.prose{font:normal clamp(18px,1.43vw,22px)/1.77 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.009em;margin-top:22px}.page-nav{border-top:1px solid var(--line);padding-top:12px;margin-top:24px;justify-content:center}.page-nav select{max-width:115px;padding:4px}.range-bar{position:sticky;bottom:8px;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;background:#f1f3ea;border:1px solid var(--line);border-radius:7px;box-shadow:0 3px 16px #17372b1e;font-size:13px}
+mark{background:#f5e5bb;color:inherit;padding:.04em .025em;border-bottom:1px solid #bfaa75;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;scroll-margin-block:22vh}mark.named{background:#dcebdd;border-color:#85a98b}mark.reviewed{border-bottom:2px solid #387362}mark.active{outline:2px solid #ad8b3e;outline-offset:1px}mark.omit{opacity:.65;text-decoration:line-through}mark.dim{background:transparent;border-bottom:1px dotted #b7c1b6}mark.manual{background:#dfe3f4}
+.panel{position:sticky;top:15px;background:var(--wash);border:1px solid var(--line);border-radius:12px;max-height:calc(100vh - 30px);overflow:auto;scrollbar-width:thin}.tabs{gap:0;position:sticky;top:0;background:var(--wash);border-bottom:1px solid var(--line);z-index:1}.tabs button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:11px 6px;font-weight:600}.tabs button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}#shut{display:none}.pane{padding:15px}.pane h2{font:normal 24px/1.2 var(--serif);margin:0 0 9px;color:var(--green)}.pane h3{margin:0;font:600 14px var(--sans)}.pane p{margin:5px 0 11px}.meta,.quiet,.hint,.cast-list,.form,.scores,.gold,.small{font-size:13px}.kicker{color:#506556;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.models{border-block:1px solid var(--line);margin:10px 0}.model{padding:9px 0}.model+.model{border-top:1px solid var(--line)}.model summary{cursor:pointer;font-size:14px}.model summary strong{font-weight:650}.scores{margin:7px 0 1px 10px;color:var(--quiet)}.scores div{display:flex;justify-content:space-between;gap:8px}.gold{color:#31564c}.form{border-top:1px solid var(--line);margin-top:11px;padding-top:12px}.form label{display:block;color:var(--quiet);margin-top:7px}.form label span{display:block}.form input,.form select,.form textarea,.cast-search{width:100%;margin-top:2px;background:#fffef9}.form input[type=checkbox]{width:auto;margin-right:5px}.form textarea{resize:vertical;min-height:45px}.form .act{margin-top:9px}.act button{font-size:13px}
+.cast-list details{border-top:1px solid var(--line);padding:6px 0}.cast-list summary,.alias-list summary{cursor:pointer}.cast-list summary{display:flex;align-items:center;gap:8px;list-style:none}.cast-list summary:before{content:"›";color:#617563}.cast-list details[open] summary:before{transform:rotate(90deg)}.cast-list summary span{margin-left:auto;color:var(--quiet);font-variant-numeric:tabular-nums}.cast-list p{overflow-wrap:anywhere}.cast-list button,.alias-list{font-size:12px}.cast-search{margin:0 0 7px}.alias-list{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.tip{position:fixed;z-index:5;pointer-events:none;background:#173d35;color:#fffbed;border:1px solid #517768;border-radius:8px;box-shadow:0 5px 16px #17372b30;max-width:min(325px,calc(100vw - 20px));padding:10px 13px;font-size:13px}.tip strong{display:block;font:normal 20px var(--serif);margin-bottom:3px}.tip .explain{color:#e0e9dd}.status{background:#fff0c8;color:#403316;padding:7px 12px;font-size:13px}.sr{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}.mobile-trigger{display:none}
+@media(max-width:850px){.wrap{width:calc(100% - 34px)}.hero{padding-top:23px}.workspace{display:block}.panel{display:none}.panel.mobile-open{display:block;position:fixed;bottom:0;top:auto;left:0;right:0;max-height:68vh;z-index:4;border-radius:14px 14px 0 0;box-shadow:0 -4px 24px #172b2130}.mobile-trigger{display:block;font-size:13px}#shut{display:block;flex:0 0 44px}.range-bar{bottom:4px}.tip{max-width:260px}}
+@media(max-width:430px){.wrap{width:calc(100% - 22px)}.mast .wrap{min-height:50px}.brand{font-size:18px;gap:6px}.mast-actions{gap:4px}.mast-actions button{padding:5px 6px}.legend{gap:8px}}@media print{.mast,.bar,.panel,.range-bar,.page-nav,.tip,.mobile-trigger{display:none!important}.workspace{display:block}.prose{font-size:11pt}}
+</style></head>
+<body><header class="mast"><div class="wrap"><span class="brand"><i class="book-icon" aria-hidden="true"></i>Speaker review</span><div class="mast-actions"><input hidden type="file" id="file" accept=".json,application/json"><button id="open">Open package</button><button id="export" hidden>Export review</button></div></div></header>
+<div id="status" class="status" role="status" hidden></div>
+<main><section id="empty" class="empty"><h1>Review a chapter</h1><p>Open a local <code>.speaker-review.json</code> file to read the text, compare speakers, and record corrections.</p><button id="choose">Choose package</button></section>
+<div id="loaded" class="wrap" hidden><header class="hero"><div id="folio" class="folio"></div><h1 id="title"></h1><p id="stats"></p><p class="hint">Hover for a speaker. Select a quote to compare decisions or add a correction.</p></header>
+<div class="workspace"><article><div class="bar"><div class="controls"><label>Highlight <select id="model"></select></label><label>Browse <select id="filter"><option value="all">All quotes</option><option value="changed">Changed speaker</option><option value="unknown">Unknown</option><option value="open">Unreviewed</option><option value="reviewed">Reviewed</option></select></label></div><div class="browse"><button id="prev" aria-label="Previous matching quote">‹</button><span id="position"></span><button id="next" aria-label="Next matching quote">›</button></div></div>
+<div class="legend"><span class="sw named">Assigned</span><span class="sw">Unknown</span><span class="sw reviewed">Reviewed</span><label><input id="overlay" type="checkbox"> Show saved corrections</label><button class="mobile-trigger" id="mobile-cast">Cast index</button></div>
+<div id="passage" class="prose"></div><div class="range-bar" id="range-bar" hidden><span id="selection-count"></span><button id="add-span">Keep selected span</button><button id="make-quote">Create missing quote</button><button id="clear-spans">Clear</button></div>
+<div class="page-nav"><button id="page-prev" aria-label="Previous page">‹</button><label>Page <select id="pages"></select></label><span id="total-pages"></span><button id="page-next" aria-label="Next page">›</button></div>
+<details class="form"><summary>Whole-text review sign-off</summary><p class="quiet">Review every detected quotation and check the whole text for missed groups. Select missing text to add it. Export your signed package to keep it.</p><label><span>Reviewer</span><input id="reviewer" placeholder="Name or initials"></label><label><input id="checked-whole" type="checkbox">I checked the entire text, including missed quotations.</label><div class="act"><button id="sign">Mark complete</button><span id="sign-status" class="quiet"></span></div></details></article>
+<aside class="panel" id="panel"><div class="tabs"><button id="quote-tab" aria-pressed="true">Quote</button><button id="cast-tab" aria-pressed="false">Cast index</button><button id="shut" aria-label="Close panel">×</button></div>
+<div class="pane" id="quote-pane"><div class="kicker" id="qid"></div><h2 id="who">Select a quote</h2><p class="meta" id="kind"></p><div class="models" id="models"></div><div class="gold" id="gold"></div>
+<form class="form" id="form" hidden><h3>Your review</h3><div id="saved-status" class="quiet"></div><label><span>Speaker</span><select id="review-speaker"></select></label><label id="new-field" hidden><span>New character name</span><input id="new-name" type="text"></label><label><span>Kind</span><select id="review-kind"><option>speech</option><option>thought</option><option>system</option></select></label><label><span>Notes</span><textarea rows="2" id="notes"></textarea></label><label><input id="false" type="checkbox">False detection</label><div class="act"><button class="primary" type="submit">Apply review</button><button id="undo" type="button">Clear review</button></div></form></div>
+<div class="pane" id="cast-pane" hidden><h2>Cast index</h2><p class="quiet">Counts show named assignments from the highlighted model.</p><input class="cast-search" id="search" type="search" placeholder="Search name or alias" aria-label="Search cast or alias"><div class="cast-list" id="roster"></div><button id="more" hidden>Show more names</button><details class="alias-list" id="links"><summary>Proposed alias links</summary><ul id="alias-links"></ul></details></div>
+</aside></div></div></main><div role="tooltip" class="tip" id="tip" hidden><strong id="tip-name"></strong><div id="tip-model"></div><div id="tip-why" class="explain"></div></div>
+<script id="embedded" type="application/json"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function element(tag,text,cls){const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;}
+function option(value,label){const node=element('option',label);node.value=value;return node;}
+function announce(message){$('status').textContent=message;$('status').hidden=!message;}
+function invariant(test,message){if(!test)throw Error(message);}
+const encoder=new TextEncoder();
+const percent=n=>Number.isFinite(n)?(100*n).toFixed(1)+'%':'—';
+const own=(o,k)=>Object.hasOwn(o,k);
+function byteMap(text){
+ const result=new Uint32Array(text.length+1);let bytes=0;
+ for(let c=0;c<text.length;){result[c]=bytes;const cp=text.codePointAt(c);
+  if(cp>65535){result[++c]=bytes;bytes+=4;}else bytes+=cp<128?1:cp<2048?2:3;c++;}
+ result[text.length]=bytes;return result;
+}
+function charIndex(map,byte){
+ let l=0,r=map.length;while(l<r){const m=(l+r)>>>1;if(map[m]<byte)l=m+1;else r=m;}
+ invariant(l<map.length&&map[l]===byte,'Quote byte offset splits a UTF-8 character.');return l;
+}
+function checkSpans(map,spans){
+ invariant(Array.isArray(spans)&&spans.length,'Missing quotation spans.');
+ let end=0;
+ for(const pair of spans){invariant(Array.isArray(pair)&&pair.length===2&&Number.isSafeInteger(pair[0])&&Number.isSafeInteger(pair[1])&&pair[0]>=end&&pair[0]<pair[1],'Invalid or unordered quotation spans.');
+  charIndex(map,pair[0]);charIndex(map,pair[1]);end=pair[1];}
+}
+async function validate(p){
+ invariant(p&&p.format==='speaker-review'&&p.version===1,'Expected a speaker-review version 1 package.');
+ invariant(typeof p.source?.text==='string'&&p.source.span_unit==='utf8-bytes-half-open','Expected source text with UTF-8 half-open offsets.');
+ invariant(globalThis.crypto?.subtle,'Open the local HTML file in a browser with Web Crypto support.');
+ const digest=await crypto.subtle.digest('SHA-256',encoder.encode(p.source.text));
+ const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ invariant(hash===p.source.sha256,'Source SHA-256 mismatch.');
+ const map=byteMap(p.source.text),ids=new Set(),people=new Set();
+ invariant(p.models&&typeof p.models==='object'&&Object.keys(p.models).length&&Array.isArray(p.quotes)&&Array.isArray(p.cast),'Missing models, quotes or cast.');
+ for(const c of p.cast){invariant(typeof c.id==='string'&&typeof c.name==='string'&&!people.has(c.id)&&Array.isArray(c.aliases),'Invalid or duplicate cast entry.');people.add(c.id);}
+ for(const q of [...p.quotes,...(p.manual_quotes||[])]){
+  invariant(typeof q.id==='string'&&q.id&&!ids.has(q.id),'Invalid or duplicate quote ID.');ids.add(q.id);checkSpans(map,q.spans);
+  for(const s of Object.values(q.predictions||{})){if(s==null)continue;
+   invariant((s.speaker_id==null||people.has(s.speaker_id))&&Array.isArray(s.candidates)&&s.candidates.every(c=>people.has(c.id)),'Prediction refers to an unknown cast ID.');}
+ }
+ for(const g of p.gold_quotes||[])checkSpans(map,g.spans);
+ for(const [id,r] of Object.entries(p.reviews||{})){invariant(ids.has(id)&&['confirmed','corrected','false_detection'].includes(r.status)&&(r.speaker_id==null||people.has(r.speaker_id)),'Invalid saved review.');}
+ return map;
+}
+let pkg,bmap,groups=[],pageBounds=[],pageNum=0,selected=null,castMap=new Map(),index=new Map(),byId=new Map();
+let activeModel,dirty=false,editorDirty=false,manualSpans=[],pendingSpan=null,castLimit=45,hoverMark=null;
+function charName(id){return id==null?'Unknown speaker':castMap.get(id)?.name||id;}
+function score(q,k){return q.predictions?.[k]||null;}
+function decisionName(p){return p?charName(p.speaker_id):'Undetected';}
+function reason(p,key){
+ if(!p)return 'This model did not detect the complete quote.';
+ const best=p.candidates.reduce((a,b)=>a==null||b.probability>a.probability?b:a,null);
+ if(p.speaker_id!=null)return 'Assigned at cutoff '+percent(pkg.models[key].threshold)+'.';
+ if(!best)return 'No named candidate was available.';
+ if(p.unknown_probability>=best.probability)return 'Unknown ranked ahead of the named candidates.';
+ if(best.probability<pkg.models[key].threshold)return 'Best candidate below cutoff '+percent(pkg.models[key].threshold)+'.';
+ return 'Unknown decision from the stored model.';
+}
+function shownReview(q){return $('overlay').checked?pkg.reviews[q.id]:null;}
+function label(q){
+ const review=shownReview(q);
+ if(review){const source=review.origin==='AI editorial audit'?'AI review':'Reviewed';
+  return source+' · '+(review.status==='false_detection'?'False detection':charName(review.speaker_id));}
+ return q.manual?'Manually added':q.reference?'Reference only':decisionName(score(q,activeModel));
+}
+function groupData(){
+ const predicted=new Set(pkg.quotes.map(q=>JSON.stringify(q.spans)));
+ const manualKeys=new Set((pkg.manual_quotes||[]).map(q=>JSON.stringify(q.spans)));
+ groups=pkg.quotes.map(q=>({...q})).concat((pkg.manual_quotes||[]).map(q=>({...q,manual:true})));
+ for(const [i,g] of (pkg.gold_quotes||[]).entries()){
+  const k=JSON.stringify(g.spans);
+  if(!predicted.has(k)&&!manualKeys.has(k))groups.push({id:'reference-only-'+i,spans:g.spans,kind:'reference',reference:true,gold:g});
+ }
+ groups.sort((a,b)=>a.spans[0][0]-b.spans[0][0]||Number(!!a.reference)-Number(!!b.reference));
+ index=new Map(groups.map((q,i)=>[q.id,i]));byId=new Map(groups.map(q=>[q.id,q]));
+}
+function setupPages(text){
+ const pages=[0];let start=0;
+ while(start+8000<text.length){let end=text.lastIndexOf('\n',start+8000);
+  if(end<start+4800)end=text.indexOf(' ',start+7900);
+  if(end<start+4800||end>start+9000)end=start+8000;
+  if(text.charCodeAt(end+1)>=0xdc00&&text.charCodeAt(end+1)<=0xdfff)end++;
+  start=end+1;pages.push(start);}
+ pages.push(text.length);return pages;
+}
+function updateStats(){
+ const n=Object.keys(pkg.reviews||{}).length;
+ $('stats').textContent=pkg.quotes.length.toLocaleString('en')+' detected quotes · '+pkg.cast.length.toLocaleString('en')+' cast entries · '+n.toLocaleString('en')+' reviewed';
+ $('export').textContent=dirty?'Export review •':'Export review';
+ $('sign-status').textContent=pkg.review_complete?'Complete · '+(pkg.reviewer||'reviewer'):'Incomplete';
+}
+async function install(data){
+ const m=await validate(data);pkg=data;bmap=m;pkg.reviews=Object.assign(Object.create(null),data.reviews||{});castMap=new Map(pkg.cast.map(c=>[c.id,c]));
+ groupData();pageBounds=setupPages(pkg.source.text);pageNum=0;selected=null;dirty=false;editorDirty=false;manualSpans=[];pendingSpan=null;castLimit=45;
+ activeModel=own(pkg.models,pkg.default_model)?pkg.default_model:own(pkg.models,'v2')?'v2':Object.keys(pkg.models).at(-1);
+ $('overlay').checked=Object.keys(pkg.reviews).length>0;
+ for(const item of Array.from($('filter').options))if(item.dataset.audit)item.remove();
+ if(pkg.gold_status==='ai_adjudicated'){
+  for(const [value,name] of [['wrong_name','Wrong named speaker'],['abstained','Known source, model abstained'],['no_candidate','Missing speaker candidate'],['different_boundaries','Different quote boundaries'],['non_utterance','Extra detections'],['kind_error','Wrong speech, thought or system type']]){
+   const item=option(value,name);item.dataset.audit='yes';$('filter').append(item);
+  }
+ }
+ $('model').replaceChildren(...Object.entries(pkg.models).map(([k,v])=>option(k,v.label||k)));$('model').value=activeModel;
+ $('filter').value='all';$('search').value='';$('reviewer').value=pkg.reviewer||'';$('checked-whole').checked=!!pkg.review_complete;$('pages').replaceChildren(...pageBounds.slice(1).map((_,i)=>option(String(i),String(i+1))));
+ $('title').textContent=pkg.title||pkg.book;$('folio').textContent=[pkg.book,pkg.split].filter(s=>s&&s!==pkg.title).join(' / ');document.title=(pkg.title||pkg.book)+' · Speaker review';
+ $('loaded').hidden=false;$('export').hidden=false;$('empty').hidden=true;$('panel').classList.remove('mobile-open');
+ updateStats();tab(false);renderPage();inspect(null);castList();selectionControls();announce('');window.scrollTo(0,0);
+}
+function tab(cast){$('cast-tab').setAttribute('aria-pressed',String(cast));$('quote-tab').setAttribute('aria-pressed',String(!cast));$('cast-pane').hidden=!cast;$('quote-pane').hidden=cast;}
+function showPanel(cast){tab(cast);$('panel').classList.add('mobile-open');if(cast)castList();}
+function matches(q){
+ const f=$('filter').value,p=score(q,activeModel),r=own(pkg.reviews,q.id);
+ if(f==='open')return !r&&!q.reference;
+ if(f==='reviewed')return r;
+ if(f==='changed')return new Set(Object.keys(pkg.models).map(k=>{const s=score(q,k);return s?s.speaker_id:undefined;})).size>1;
+ if(f==='unknown')return p&&p.speaker_id==null;
+ if(f==='missed')return !!q.reference;
+ const a=q.audit?.[activeModel];if(f==='no_candidate')return a?.correct_candidate_present===false;
+ if(f==='kind_error')return a?.kind_correct===false;
+ if($('filter').selectedOptions[0]?.dataset.audit)return a?.outcome===f;
+ return true;
+}
+function updatePosition(){
+ const hits=groups.filter(matches),i=hits.findIndex(q=>q.id===selected?.id);
+ $('position').textContent=i<0?hits.length.toLocaleString('en')+' matches':(i+1).toLocaleString('en')+' / '+hits.length.toLocaleString('en');
+ $('prev').disabled=$('next').disabled=!hits.length;
+}
+function markClass(q){
+ const parts=[],review=shownReview(q);
+ if(review?review.status!=='false_detection'&&review.speaker_id!=null:score(q,activeModel)?.speaker_id!=null)parts.push('named');if(q.manual||q.reference)parts.push('manual');
+ if(own(pkg.reviews,q.id))parts.push('reviewed');if(review?.status==='false_detection')parts.push('omit');if(!matches(q))parts.push('dim');if(selected?.id===q.id)parts.push('active');return parts.join(' ');
+}
+function renderPage(){
+ hideTip();const start=pageBounds[pageNum],end=pageBounds[pageNum+1],text=pkg.source.text;
+ const parts=[],events=new Map(),left=bmap[start],right=bmap[end];
+ function event(at){if(!events.has(at))events.set(at,{add:[],del:[]});return events.get(at);}
+ for(const q of groups)for(const [a,b] of q.spans){if(b<=left||a>=right)continue;
+  const lo=charIndex(bmap,Math.max(a,left)),hi=charIndex(bmap,Math.min(b,right));event(lo).add.push(q);event(hi).del.push(q);}
+ const open=new Set();let pos=start;
+ function append(until){if(until<=pos)return;
+  const str=text.slice(pos,until);pos=until;
+  if(!open.size){parts.push(document.createTextNode(str));return;}
+  // An overlapping reference or manual correction retains independent navigation.
+  const q=(selected&&open.has(selected)?selected:null)||Array.from(open).find(x=>!x.reference)||Array.from(open)[0];
+  const m=element('mark',str,markClass(q));m.dataset.id=q.id;m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-description',label(q));parts.push(m);
+ }
+ for(const [at,e] of [...events].sort((a,b)=>a[0]-b[0])){append(at);e.del.forEach(q=>open.delete(q));e.add.forEach(q=>open.add(q));}
+ append(end);$('passage').replaceChildren(...parts);$('pages').value=String(pageNum);$('total-pages').textContent='of '+(pageBounds.length-1);
+ $('page-prev').disabled=pageNum===0;$('page-next').disabled=pageNum>=pageBounds.length-2;updatePosition();
+}
+function navigate(q,scroll=true,mobile=true){
+ if(!flushForm())return;
+ selected=q;let page=pageNum;
+ if(scroll){const at=charIndex(bmap,q.spans[0][0]);page=pageBounds.findIndex((v,i)=>i<pageBounds.length-1&&v<=at&&at<pageBounds[i+1]);}
+ pageNum=Math.max(0,page);renderPage();inspect(q);
+ if(mobile)showPanel(false);
+ if(scroll){const m=Array.from($('passage').querySelectorAll('mark')).find(x=>x.dataset.id===q.id);m?.scrollIntoView({block:'center'});}
+}
+function nextQuote(dir){
+ const hits=groups.filter(matches);if(!hits.length)return;const here=index.get(selected?.id);
+ let q=dir>0?hits.find(g=>index.get(g.id)>(here??-1)):hits.findLast(g=>index.get(g.id)<(here??Infinity));
+ navigate(q||(dir>0?hits[0]:hits.at(-1)));
+}
+function page(i){
+ if(!flushForm())return;pageNum=Math.min(Math.max(0,i),pageBounds.length-2);renderPage();$('passage').scrollIntoView({block:'start'});selected=null;inspect(null);updatePosition();
+}
+function hideTip(){if(hoverMark)hoverMark.removeAttribute('aria-describedby');hoverMark=null;$('tip').hidden=true;}
+function tooltip(m){
+ if(!m)return;const q=byId.get(m.dataset.id),p=score(q,activeModel),r=m.getBoundingClientRect();
+ hideTip();hoverMark=m;m.setAttribute('aria-describedby','tip');$('tip-name').textContent=label(q);
+ $('tip-model').textContent=(pkg.models[activeModel].label||activeModel)+(shownReview(q)?' · '+decisionName(p):'')+(p?' · '+percent(p.confidence):'');
+ $('tip-why').textContent=q.reference?'Gold reference without an exact detected group.':q.manual?'Review-created quotation.':reason(p,activeModel);
+ const t=$('tip');t.hidden=false;const b=t.getBoundingClientRect();
+ t.style.left=Math.max(8,Math.min(innerWidth-b.width-8,r.left))+'px';t.style.top=(r.bottom+b.height+6<innerHeight?r.bottom+6:Math.max(6,r.top-b.height-6))+'px';
+}
+function inspect(q){
+ editorDirty=false;$('qid').textContent=q?'Quote '+(index.get(q.id)+1):'';$('who').textContent=q?label(q):'Select a quote';
+ $('kind').textContent=q?(shownReview(q)?.kind||q.kind||'speech')+' · '+q.spans.map(s=>'['+s.join(', ')+')').join(' + ')+' UTF-8 bytes':'Select a highlight or use the quote arrows.';
+ $('models').replaceChildren();$('gold').textContent='';$('form').hidden=!q||q.reference;
+ if(!q)return;
+ for(const key of [activeModel,...Object.keys(pkg.models).filter(k=>k!==activeModel)]){
+  const p=score(q,key),box=element('details',null,'model'),s=element('summary'),details=element('div',null,'scores');
+  s.append(element('strong',pkg.models[key].label||key),' · '+decisionName(p)+(p?' · '+percent(p.confidence):''));box.append(s);
+  details.append(element('p',reason(p,key)));
+  if(q.audit?.[key])details.append(element('p','AI reference comparison · '+q.audit[key].outcome.replaceAll('_',' ')));
+  if(p){
+   for(const c of [...p.candidates].sort((a,b)=>b.probability-a.probability)){
+    const row=element('div');row.append(element('span',charName(c.id)),element('span',percent(c.probability)));details.append(row);
+    if(c.evidence)details.append(element('small',Array.isArray(c.evidence)?c.evidence.join(' · '):String(c.evidence)));
+   }
+   const row=element('div');row.append(element('span','Unknown'),element('span',percent(p.unknown_probability)));details.append(row);
+  }
+  box.append(details);$('models').append(box);
+ }
+ if(q.gold)$('gold').textContent=(pkg.gold_status==='ai_adjudicated'?'AI reference · ':'Gold reference · ')+(q.gold.speaker??'Unknown')+(q.gold.kind?' · '+q.gold.kind:'')+(q.gold.type?' · '+q.gold.type:'');
+ if(q.reference){$('gold').append(element('p','Exact group missed by the detectors. Select its text in the passage to add your own annotation.'));return;}
+ const r=pkg.reviews[q.id],p=score(q,activeModel);
+ const options=[option('','Unknown speaker'),option('!create','Add a new character…')];
+ const available=new Set(Object.values(q.predictions||{}).flatMap(pred=>(pred?.candidates||[]).map(c=>c.id)));
+ function castOptions(title,ids){if(!ids.length)return;const group=element('optgroup');group.label=title;
+  for(const id of ids)group.append(option('id:'+id,charName(id)));options.push(group);}
+ castOptions('Candidates for this quote',[...available]);castOptions('Other cast members',[...castMap.keys()].filter(id=>!available.has(id)).sort((a,b)=>charName(a).localeCompare(charName(b))));
+ $('review-speaker').replaceChildren(...options);const savedSpeaker=r?r.speaker_id:p?.speaker_id;
+ $('review-speaker').value=savedSpeaker==null?'':'id:'+savedSpeaker;$('new-field').hidden=true;$('new-name').value='';
+ const kind=r?.kind||q.kind||'speech';$('review-kind').value=['speech','thought','system'].includes(kind)?kind:'speech';$('review-type').value=r?.type||'unspecified';$('notes').value=r?.notes||'';$('false').checked=r?.status==='false_detection';$('undo').disabled=!r&&!q.manual;
+ $('saved-status').textContent=r?'Applied · '+r.status.replace('_',' '):'Unreviewed';
+}
+function castList(){
+ const find=$('search').value.toLowerCase().trim(),freq=new Map();
+ for(const q of groups){const id=score(q,activeModel)?.speaker_id;if(id!=null){if(!freq.has(id))freq.set(id,[]);freq.get(id).push(q);}}
+ const visible=pkg.cast.filter(c=>(c.name+' '+c.aliases.join(' ')).toLowerCase().includes(find)).sort((a,b)=>(freq.get(b.id)?.length||0)-(freq.get(a.id)?.length||0)||a.name.localeCompare(b.name));
+ const rows=[];
+ for(const c of visible.slice(0,castLimit)){
+  const d=element('details'),s=element('summary',c.name);s.append(element('span',(freq.get(c.id)?.length||0).toString()));d.append(s,element('p','Book ID · '+c.id));
+  if(c.aliases.length)d.append(element('p','Aliases · '+c.aliases.join(', ')));
+  if(freq.has(c.id)){const b=element('button','Find next assignment');b.onclick=()=>{const qs=freq.get(c.id);navigate(qs.find(q=>index.get(q.id)>(index.get(selected?.id)??-1))||qs[0]);};d.append(b);}
+  rows.push(d);
+ }
+ $('roster').replaceChildren(...(rows.length?rows:[element('p','No matching cast entries.')]));$('more').hidden=castLimit>=visible.length;
+ const links=pkg.proposed_aliases||[];$('links').hidden=!links.length;
+ $('alias-links').replaceChildren(...links.map(l=>element('li',charName(l.alias_id)+' ↔ '+charName(l.candidate_id))));
+}
+function touch(){dirty=true;pkg.review_complete=false;$('checked-whole').checked=false;updateStats();}
+function flushForm(){
+ if(!editorDirty||!selected||selected.reference)return true;
+ const choice=$('review-speaker').value;let id=choice.startsWith('id:')?choice.slice(3):null;
+ if(choice==='!create'&&!$('false').checked){const name=$('new-name').value.trim();if(!name){announce('Enter a name for the new character.');$('new-name').focus();return false;}
+  const c={id:'human-'+crypto.randomUUID(),name,aliases:[]};pkg.cast.push(c);castMap.set(c.id,c);id=c.id;
+  $('review-speaker').append(option('id:'+id,name));$('review-speaker').value='id:'+id;$('new-field').hidden=true;}
+ const kind=$('review-kind').value,falseHit=$('false').checked,p=score(selected,activeModel);
+ const status=falseHit?'false_detection':p&&p.speaker_id===id&&kind===selected.kind?'confirmed':'corrected';
+ pkg.reviews[selected.id]={status,speaker_id:falseHit?null:id,kind,type:$('review-type').value,notes:$('notes').value,reviewed_against:activeModel};
+ editorDirty=false;touch();$('saved-status').textContent='Applied · '+status.replace('_',' ');$('undo').disabled=false;return true;
+}
+function selectionControls(){
+ $('range-bar').hidden=!pendingSpan&&!manualSpans.length;$('add-span').hidden=!pendingSpan;
+ $('make-quote').disabled=!manualSpans.length&&!pendingSpan;
+ $('selection-count').textContent=manualSpans.length?manualSpans.length+' spans kept':'Selected passage';
+}
+function readSelection(){
+ const sel=getSelection(),p=$('passage');pendingSpan=null;
+ if(pkg&&sel.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0);
+  if(p.contains(r.startContainer)&&p.contains(r.endContainer)){
+   const prefix=document.createRange();prefix.selectNodeContents(p);prefix.setEnd(r.startContainer,r.startOffset);
+   const a=pageBounds[pageNum]+prefix.toString().length,b=a+r.toString().length;if(a<b&&b<=pkg.source.text.length&&bmap[b]>bmap[a])pendingSpan=[bmap[a],bmap[b]];
+  }}
+ selectionControls();
+}
+function keepSpan(){
+ if(!pendingSpan)return true;const [a,b]=pendingSpan;
+ if(manualSpans.some(([x,y])=>a<y&&b>x)){announce('The selected span overlaps a span already kept.');return false;}
+ manualSpans.push([a,b]);manualSpans.sort((x,y)=>x[0]-y[0]);pendingSpan=null;getSelection().removeAllRanges();selectionControls();return true;
+}
+function createQuote(){
+ if(!flushForm()||!keepSpan()||!manualSpans.length)return;
+ const key=JSON.stringify(manualSpans),existing=groups.find(q=>!q.reference&&JSON.stringify(q.spans)===key);
+ if(existing){manualSpans=[];selectionControls();navigate(existing);announce('This span group already exists. Review the existing quote.');return;}
+ const q={id:'manual-'+crypto.randomUUID(),spans:manualSpans,kind:'speech'};
+ (pkg.manual_quotes??=[]).push(q);manualSpans=[];selectionControls();groupData();touch();navigate(byId.get(q.id));announce('Missing quote added. Apply a speaker or unknown decision in the review form.');
+}
+function removeReview(){
+ if(!selected)return;
+ const q=selected;delete pkg.reviews[q.id];if(q.manual){pkg.manual_quotes=pkg.manual_quotes.filter(m=>m.id!==q.id);groupData();selected=null;}
+ editorDirty=false;touch();renderPage();inspect(selected);announce(q.manual?'Manual quote removed.':'Review cleared.');
+}
+function download(){
+ if(!flushForm())return;
+ const blob=new Blob([JSON.stringify(pkg,null,2)+'\n'],{type:'application/json'}),u=URL.createObjectURL(blob),a=element('a');
+ a.href=u;a.download=String(pkg.title||pkg.book||'chapter').replace(/[<>:"/\\|?*\x00-\x1f]/g,'-').slice(0,110)+'.reviewed.speaker-review.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+ dirty=false;updateStats();announce('Exported the review package. Open that JSON file to continue later.');
+}
+$('filter').append(option('missed','Gold-only groups'));
+const typeField=element('label'),typeSelect=element('select');typeSelect.id='review-type';
+for(const t of ['unspecified','explicit','pronominal','untagged'])typeSelect.append(option(t,t));
+typeField.append(element('span','Attribution type'),typeSelect);$('review-kind').parentElement.after(typeField);
+$('open').onclick=$('choose').onclick=()=>$('file').click();$('export').onclick=download;
+$('sign').onclick=()=>{
+ if(!flushForm())return;
+ const count=groups.filter(q=>!q.reference&&!own(pkg.reviews,q.id)).length;
+ if(count){announce('Review '+count+' remaining detected or manually added quotes before signing.');return;}
+ if(!$('reviewer').value.trim()||!$('checked-whole').checked){announce('Enter your name or initials and confirm the whole-text check before signing.');return;}
+ pkg.review_complete=true;pkg.reviewer=$('reviewer').value.trim();dirty=true;updateStats();announce('Review signed. Export the package to keep it.');
+};
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;if((dirty||editorDirty)&&!confirm('Open another package and discard unexported changes?'))return;
+ try{await install(JSON.parse(await f.text()));}catch(e){announce(e.message);}};
+$('model').onchange=()=>{if(!flushForm()){$('model').value=activeModel;return;}activeModel=$('model').value;renderPage();inspect(selected);castList();};
+$('filter').onchange=()=>{renderPage();};$('prev').onclick=()=>nextQuote(-1);$('next').onclick=()=>nextQuote(1);
+$('overlay').onchange=()=>{if(!flushForm()){$('overlay').checked=!$('overlay').checked;return;}renderPage();inspect(selected);};
+$('pages').onchange=()=>page(Number($('pages').value));$('page-prev').onclick=()=>page(pageNum-1);$('page-next').onclick=()=>page(pageNum+1);
+$('quote-tab').onclick=()=>showPanel(false);$('cast-tab').onclick=$('mobile-cast').onclick=()=>showPanel(true);$('shut').onclick=()=>$('panel').classList.remove('mobile-open');
+$('search').oninput=()=>{castLimit=45;castList();};$('more').onclick=()=>{castLimit+=80;castList();};
+$('passage').onclick=e=>{const m=e.target.closest('mark');if(m&&getSelection().isCollapsed)navigate(byId.get(m.dataset.id),false);};
+$('passage').onkeydown=e=>{const m=e.target.closest('mark');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();navigate(byId.get(m.dataset.id),false);}};
+$('passage').onpointerover=e=>{if(e.pointerType==='mouse')tooltip(e.target.closest('mark'));};$('passage').onpointerout=hideTip;
+$('passage').addEventListener('focusin',e=>tooltip(e.target.closest('mark')));
+$('passage').addEventListener('focusout',hideTip);
+addEventListener('keydown',e=>{if(e.key==='Escape'){hideTip();$('panel').classList.remove('mobile-open');}});
+addEventListener('scroll',hideTip,{passive:true});addEventListener('resize',hideTip);
+$('form').oninput=()=>{editorDirty=true;$('new-field').hidden=$('review-speaker').value!=='!create';$('saved-status').textContent='Edited · apply or export to keep';};
+$('form').onsubmit=e=>{e.preventDefault();editorDirty=true;if(flushForm()){renderPage();inspect(selected);castList();announce('Review applied. Export the package to keep it.');}};$('undo').onclick=removeReview;
+document.addEventListener('selectionchange',readSelection);$('range-bar').onmousedown=e=>e.preventDefault();$('add-span').onclick=keepSpan;$('make-quote').onclick=createQuote;
+$('clear-spans').onclick=()=>{manualSpans=[];pendingSpan=null;getSelection().removeAllRanges();selectionControls();};
+addEventListener('beforeunload',e=>{if(dirty||editorDirty){e.preventDefault();e.returnValue='';}});
+const embedded=$('embedded').textContent;if(embedded){try{install(JSON.parse(embedded)).catch(e=>announce(e.message));}catch(e){announce(e.message);}}
+</script></body></html>

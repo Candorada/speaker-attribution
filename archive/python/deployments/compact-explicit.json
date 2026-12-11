@@ -1,0 +1,9 @@
+{
+  "format": "speaker-deployment/v1",
+  "model_id": "compact-explicit",
+  "engine": "student",
+  "label": "compact-explicit",
+  "confidence_basis": "Model or evidence score; calibration depends on the reading context.",
+  "model_dir": "../artifacts/v4/student/model",
+  "explicit_tags": true
+}

@@ -1,0 +1,129 @@
+{
+  "rules": {
+    "label": "Explicit tags and conservative turn taking",
+    "status": "included",
+    "historical_registry_bytes": 0,
+    "eligible_for_historical_selection": true
+  },
+  "v3": {
+    "label": "Previous PDNC-trained MiniBERT system",
+    "status": "weight-release",
+    "historical_registry_bytes": null,
+    "eligible_for_historical_selection": true,
+    "checkpoint_bytes": 47141360
+  },
+  "compact": {
+    "label": "Author-fitted MiniBERT ranker and cross-encoder",
+    "status": "weight-release",
+    "historical_registry_bytes": 93870220,
+    "eligible_for_historical_selection": true
+  },
+  "compact-explicit": {
+    "label": "Compact ranker with explicit speech tags",
+    "status": "weight-release",
+    "historical_registry_bytes": 93870220,
+    "eligible_for_historical_selection": true
+  },
+  "9b-initial": {
+    "label": "Unadapted chapter-reading prompt",
+    "status": "local-ollama",
+    "historical_registry_bytes": 5680522581,
+    "eligible_for_historical_selection": true
+  },
+  "9b-profiled": {
+    "label": "9B reader with a fitted author profile",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 5680522581,
+    "eligible_for_historical_selection": true
+  },
+  "9b-memory": {
+    "label": "9B reader with retrieved training excerpts",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 5680522581,
+    "eligible_for_historical_selection": true
+  },
+  "9b-viewpoint": {
+    "label": "9B reader with supervised viewpoint decisions",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 5774392801,
+    "eligible_for_historical_selection": true
+  },
+  "9b-roles": {
+    "label": "9B reader with scene-specific role names",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 5774392801,
+    "eligible_for_historical_selection": true
+  },
+  "9b-verified": {
+    "label": "9B reader with a second full reading",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 5774392801,
+    "eligible_for_historical_selection": true
+  },
+  "9b-continuity-explicit": {
+    "label": "9B reader with compact viewpoint and recurring-role tracking",
+    "status": "refit-private-profile",
+    "historical_registry_bytes": 5774392801,
+    "eligible_for_historical_selection": true
+  },
+  "9b-consensus": {
+    "label": "9B and compact agreement only",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 5774392801,
+    "eligible_for_historical_selection": false
+  },
+  "36b-profiled": {
+    "label": "36B mixture-of-experts reader",
+    "status": "retired-validation-only",
+    "historical_registry_bytes": 23938333577,
+    "eligible_for_historical_selection": true
+  },
+  "36b-roles": {
+    "label": "36B with viewpoint and role normalization",
+    "status": "retired-validation-only",
+    "historical_registry_bytes": 24032203797,
+    "eligible_for_historical_selection": true
+  },
+  "36b-continuity": {
+    "label": "36B with viewpoint and recurring-role tracking",
+    "status": "retired-validation-only",
+    "historical_registry_bytes": 24032203797,
+    "eligible_for_historical_selection": true
+  },
+  "2b": {
+    "label": "2B chapter reader",
+    "status": "local-ollama-without-private-profile",
+    "historical_registry_bytes": 2683396812,
+    "eligible_for_historical_selection": true
+  },
+  "2b-continuity": {
+    "label": "2B with viewpoint and recurring-role tracking",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 2777267032,
+    "eligible_for_historical_selection": true
+  },
+  "4b-lora-e1": {
+    "label": "Fine-tuned 4B adapter after epoch 1",
+    "status": "adapter-release",
+    "historical_registry_bytes": 8055000000,
+    "eligible_for_historical_selection": true
+  },
+  "4b-lora-e2": {
+    "label": "Fine-tuned 4B adapter after epoch 2",
+    "status": "adapter-release",
+    "historical_registry_bytes": 8055000000,
+    "eligible_for_historical_selection": true
+  },
+  "4b-lora-e1-profiled": {
+    "label": "Fine-tuned 4B adapter after epoch 1 with viewpoint and author profile",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 8148870220,
+    "eligible_for_historical_selection": true
+  },
+  "4b-lora-e2-profiled": {
+    "label": "Fine-tuned 4B adapter after epoch 2 with viewpoint and author profile",
+    "status": "archived-private-profile",
+    "historical_registry_bytes": 8148870220,
+    "eligible_for_historical_selection": true
+  }
+}

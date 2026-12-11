@@ -1,0 +1,7 @@
+{
+  "development": "Only the original 20 PDNC training novels and four validation novels. Initialize from the frozen PDNC-only v2 selected checkpoint. The raw frontend receives only text, book ID and prior cast state. No author review or held-out data.",
+  "model": "Extend the eight-slot v2 mention-aware MiniBERT with paragraph-decayed evidence from named observers, perception/mental predicates, competing subjects, pronouns and possessives, and learned quote-frame signals. Retain the enclosing quotation marks and local prose.",
+  "training": "Four full fine-tuning epochs, seed 407019, batch 64. Use train detections including unmatched projections with a 0.5 loss weight, untagged exact groups with a 1.35 weight. Train with multi-positive candidate identity or explicit unknown.",
+  "selection": "Use the frozen v2 validation selector. Maximize correct named exact-group attributions at >=70% strict precision. Minimum assigned max(30, ceil(1% of all detections)), capped at available named winners. Ties use untagged correct, then precision. If no qualifying cutoff exists select the best Wilson lower bound. Select checkpoint and threshold together on validation only. Report 90% secondary threshold.",
+  "verification": "Freeze after validation selection and export parity. Same golden byte spans and stable book-local IDs as v2. Evaluate held-out books and author chapter only after the freeze."
+}

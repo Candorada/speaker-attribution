@@ -1,0 +1,12 @@
+{
+  "format": "speaker-deployment/v1",
+  "model_id": "2b",
+  "engine": "local-reader",
+  "label": "2b",
+  "confidence_basis": "Model or evidence score; calibration depends on the reading context.",
+  "model": "qwen3.5:2b",
+  "reader_code": "../v4/prompts/profiled.py",
+  "files": {
+    "../v4/prompts/profiled.py": "28acc29992682d18b2b90cd9badf1df45e8989364ef6839ed8505c72f091dbc6"
+  }
+}
